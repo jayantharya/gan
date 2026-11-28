@@ -1,0 +1,47 @@
+data:
+  div2k_handle: "joe1995/div2k-dataset"
+  manifest_path: "data/splits_manifest.json"
+  face_manifest_path: "data/face_splits_manifest.json"
+  scale: 4
+  lr_crop_size: 32          # 32x32 LR -> 128x128 HR (fast on laptop)
+  val_split_ratio: 0.5
+  seed: 42
+
+model:
+  in_channels: 3
+  out_channels: 3
+  num_features: 32
+  num_rrdb: 4               # Lightweight 4-block trunk for fast demo
+  growth_channels: 16
+  discriminator_type: "patchgan"
+  disc_base_channels: 32
+
+training:
+  pretrain_epochs: 3        # 1 epoch Stage 1 (L1)
+  gan_epochs: 6             # 2 epochs Stage 2 (GAN + VGG)
+  batch_size: 4
+  num_workers: 0            # Best for Windows VS Code terminal
+  lr_g_pretrain: 2.0e-4
+  lr_g_gan: 1.0e-4
+  lr_d_gan: 1.0e-4
+  betas: [0.9, 0.99]
+  use_amp: true
+  grad_clip: 1.0
+  save_every_epochs: 1
+  log_every_steps: 5
+  checkpoint_dir: "checkpoints/demo"
+  log_dir: "runs/demo"
+  loss_weights:
+    l1: 1.0
+    perceptual: 1.0
+    adversarial: 0.005
+
+face_finetune:
+  pretrain_epochs: 0
+  gan_epochs: 2
+  batch_size: 4
+  lr_crop_size: 32
+  lr_g_gan: 5.0e-5
+  lr_d_gan: 5.0e-5
+  checkpoint_dir: "checkpoints/face_demo"
+  log_dir: "runs/face_demo"

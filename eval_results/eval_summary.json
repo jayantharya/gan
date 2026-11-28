@@ -1,0 +1,44 @@
+[
+  {
+    "metric": "PSNR (dB) \u2191",
+    "before": 24.606012518284473,
+    "after": 23.56607999741761,
+    "higher_is_better": true,
+    "quality_improvement_pct": -4.226335006917922
+  },
+  {
+    "metric": "SSIM \u2191",
+    "before": 0.671227216720581,
+    "after": 0.6423026919364929,
+    "higher_is_better": true,
+    "quality_improvement_pct": -4.309200232583664
+  },
+  {
+    "metric": "LPIPS \u2193",
+    "before": 0.5652121189236641,
+    "after": 0.5224478465318679,
+    "higher_is_better": false,
+    "quality_improvement_pct": 7.566057230554847
+  },
+  {
+    "metric": "NIQE \u2193",
+    "before": 7.605000030441926,
+    "after": 7.119214646290641,
+    "higher_is_better": false,
+    "quality_improvement_pct": 6.387710482665915
+  },
+  {
+    "metric": "BRISQUE \u2193",
+    "before": 59.46672607421875,
+    "after": 55.63007690429688,
+    "higher_is_better": false,
+    "quality_improvement_pct": 6.451757853851675
+  },
+  {
+    "metric": "Test FID \u2193",
+    "before": 30.900072422599635,
+    "after": 36.06678194932968,
+    "higher_is_better": false,
+    "quality_improvement_pct": -16.720703615410386
+  }
+]
